@@ -757,8 +757,6 @@ The table shows the sequence the agent follows when it requests an SSO certifica
 
 # 11. Lessons learned
 
-## 11.1 Lessons learned
-
 1\. Build the Edge and UAG completely (**Ready and Healthy**) before DNS and connectivity tests. Test results are misleading otherwise.
 
 2\. Check the quota for DSv4 and DSv5 families and set the VM model explicitly. The pool wizard can default to DSv5.
