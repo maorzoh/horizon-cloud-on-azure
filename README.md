@@ -3,27 +3,27 @@
 
 # Contents
 
-1\. Overview and architecture………………………..….2
+[1\. Overview and architecture](#1-overview-and-architecture)………………………..….2
 
-2\. Prerequisites and quota……………………………....4
+[2\. Prerequisites and quota](#2-prerequisites-and-quota)……………………………....4
 
-3\. Horizon Edge deployment (Azure)…………..……5
+[3\. Horizon Edge deployment (Azure)](#3-horizon-edge-deployment-azure)…………..……5
 
-4\. Network, DNS, firewall and VPN………………..…10
+[4\. Network, DNS, firewall and VPN](#4-network-dns-firewall-and-vpn)………………..…10
 
-5\. Identity and access…………………………………….13
+[5\. Identity and access](#5-identity-and-access)…………………………………….13
 
-6\. Images: Marketplace and existing image………14
+[6\. Images: Marketplace and existing image](#6-images-marketplace-and-existing-image)………14
 
-7\. Pools and pool groups………………………………….18
+[7\. Pools and pool groups](#7-pools-and-pool-groups)………………………………….18
 
-8\. Single sign-on with the Horizon Cloud CA…….20
+[8\. Single sign-on with the Horizon Cloud CA](#8-single-sign-on-with-the-horizon-cloud-ca)…….20
 
-9\. Client access and testing…………………………….22
+[9\. Client access and testing](#9-client-access-and-testing)…………………………….22
 
-10\. Troubleshooting reference…………………………23
+[10\. Troubleshooting reference](#10-troubleshooting-reference)…………………………23
 
-11\. Lessons learned…………………………………………25
+[11\. Lessons learned](#11-lessons-learned)…………………………………………25
 
 # 1. Overview and architecture
 
