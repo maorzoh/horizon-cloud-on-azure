@@ -14,8 +14,9 @@
 | [7\. Pools and pool groups](#7-pools-and-pool-groups) | 18 |
 | [8\. Single sign-on with the Horizon Cloud CA](#8-single-sign-on-with-the-horizon-cloud-ca) | 20 |
 | [9\. Client access and testing](#9-client-access-and-testing) | 22 |
-| [10\. Troubleshooting reference](#10-troubleshooting-reference) | 23 |
-| [11\. Lessons learned](#11-lessons-learned) | 25 |
+| [10\. Day 2 operations](#10-day-2-operations) | 23 |
+| [11\. Troubleshooting reference](#11-troubleshooting-reference) | 25 |
+| [12\. Lessons learned](#12-lessons-learned) | 27 |
 
 # 1. Overview and architecture
 
@@ -669,13 +670,13 @@ Test steps (general, run after the Edge, the pool and SSO are configured):
 
 7\. Log off and confirm that a floating desktop is replaced as expected (7.1).
 
-8\. If a step fails, collect the logs as described in chapter 10.
+8\. If a step fails, collect the logs as described in chapter 11.
 
-# Day 2 operations
+# 10. Day 2 operations
 
 This chapter covers the tasks that keep the environment running after go-live: certificate maintenance, image updates and rollback, and session monitoring.
 
-## Certificate maintenance
+## 10.1 Certificate maintenance
 
 - The Horizon Edge Gateway is **cloud-managed**. Horizon Cloud keeps its internal services up to date. The Edge appliance operating system and the underlying Kubernetes platform are the parts you maintain. Omnissa states that running an Edge Gateway older than one year carries a security risk, so plan an update window at least once a year.
 - The **Gateway VMs** section shows the certificate type and the certificate status. A valid certificate shows Valid with its expiry date and time.
@@ -684,7 +685,7 @@ This chapter covers the tasks that keep the environment running after go-live: c
 - Horizon Cloud CA: the root certificate is valid for five years (section 8.1). Omnissa required Horizon Agents 24.4.0 or later for its 2025 root CA update, so check the agent versions before any CA change.
 - Manual Enterprise App registration: the client secret has an expiry date set at creation. Record the date and renew the secret before it expires.
 
-## Image updates and rollback
+## 10.2 Image updates and rollback
 
 - Publish an update as a new image version (Clone an Image Version, then publish). Then move the **marker** to the new version. Pools that follow the marker refresh automatically.
 - Marketplace images: the publish process installs the latest Horizon Agent. Custom images: the minimum Horizon Agent version is 24.4.
@@ -692,15 +693,15 @@ This chapter covers the tasks that keep the environment running after go-live: c
 - Dedicated pools rebuild only unassigned VMs. Assigned VMs receive the new image after they are unassigned.
 - Rollback: move the marker back to the previously approved image version. Keep the previous version published until the new version is validated on a test pool.
 
-## Session and VM monitoring
+## 10.3 Session and VM monitoring
 
 - Activate **Agent Data Monitoring** on the Horizon VMs. Session and VM metrics then appear in **Omnissa Intelligence**, in the Monitoring dashboard under Virtual Apps & Desktops. No manual setup is required. This requires a Horizon Universal subscription with the Experience Management for Horizon add-on.
 - In the Horizon Universal Console, open Capacity, then Horizon Edges, to review infrastructure monitoring for Edge and UAG clusters and appliances, including usage and health.
 - Review session experience data for a test pool in Intelligence. Confirm which latency fields are available in your environment before you include them in operational checks.
 
-# 10. Troubleshooting reference
+# 11. Troubleshooting reference
 
-## 10.1 Logs and tools on the desktop
+## 11.1 Logs and tools on the desktop
 
 - Log collection: DCT (Data Collection Tool): C:\\Program Files\\Omnissa\\Horizon Agents\\Horizon Agent\\DCT\\support.bat  
 
@@ -713,7 +714,7 @@ This chapter covers the tasks that keep the environment running after go-live: c
 | *support.bat -x AgentCore:DEBUG* | Restore AgentCore to DEBUG (its default) |
 | *support.bat -r* | Reset all features to installation defaults |
 
-## 10.2 SSO flow on the desktop
+## 11.2 SSO flow on the desktop
 
 The table shows the sequence the agent follows when it requests an SSO certificate. Use it to locate the step where a check fails.
 
@@ -727,7 +728,7 @@ The table shows the sequence the agent follows when it requests an SSO certifica
 | 5. Edge returns the certificate | The Edge returns the issued certificate in the response. |
 | 6. Logon with the certificate | The agent passes the certificate to the logon provider, and the logon completes without the password prompt. |
 
-## 10.3 Checks when the password prompt appears
+## 11.3 Checks when the password prompt appears
 
 1\. In Integrations \> Identity & access \> SSO Configurations, confirm that the SSO configuration shows Valid and is linked to the Edge.
 
@@ -746,7 +747,7 @@ The table shows the sequence the agent follows when it requests an SSO certifica
 8\. On the domain controller, confirm AD replication before you change anything: *repadmin* /replsummary
 
 
-## 10.4 Collecting logs for a support case
+## 11.4 Collecting logs for a support case
 
 1\. Start a session on the desktop and run *support.bat* -x AgentCore:TRACE.
 
@@ -764,7 +765,7 @@ The table shows the sequence the agent follows when it requests an SSO certifica
 | --- |
 | **Support package.** It is recommended to remove IP addresses, host names, domain names, usernames, tenant URLs and subscription IDs from every file before you send it. Use a consistent mapping so that the support team can match entries. Do not send passwords, keys or key files. Screenshots must be reviewed manually. |
 
-## 10.5 Issues encountered during the build and how they were resolved
+## 11.5 Issues encountered during the build and how they were resolved
 
 - DSv5 quota exceeded during pool provisioning: see 2.2.
 - Image generation and VM model mismatch: see 2.2.
@@ -774,7 +775,7 @@ The table shows the sequence the agent follows when it requests an SSO certifica
 - A client VDI subnet stayed blocked even after its prefix was added to the Local Network Gateway. The on-premises routing and firewall should be corrected (see 4.4).
 
 
-# 11. Lessons learned
+# 12. Lessons learned
 
 1\. Build the Edge and UAG completely (**Ready and Healthy**) before DNS and connectivity tests. Test results are misleading otherwise.
 
