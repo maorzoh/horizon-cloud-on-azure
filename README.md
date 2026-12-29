@@ -3,27 +3,19 @@
 
 # Contents
 
-[1\. Overview and architecture](#1-overview-and-architecture)………………………..….2
-
-[2\. Prerequisites and quota](#2-prerequisites-and-quota)……………………………....4
-
-[3\. Horizon Edge deployment (Azure)](#3-horizon-edge-deployment-azure)…………..……5
-
-[4\. Network, DNS, firewall and VPN](#4-network-dns-firewall-and-vpn)………………..…10
-
-[5\. Identity and access](#5-identity-and-access)…………………………………….13
-
-[6\. Images: Marketplace and existing image](#6-images-marketplace-and-existing-image)………14
-
-[7\. Pools and pool groups](#7-pools-and-pool-groups)………………………………….18
-
-[8\. Single sign-on with the Horizon Cloud CA](#8-single-sign-on-with-the-horizon-cloud-ca)…….20
-
-[9\. Client access and testing](#9-client-access-and-testing)…………………………….22
-
-[10\. Troubleshooting reference](#10-troubleshooting-reference)…………………………23
-
-[11\. Lessons learned](#11-lessons-learned)…………………………………………25
+| Section | Page |
+|---|---:|
+| [1\. Overview and architecture](#1-overview-and-architecture) | 2 |
+| [2\. Prerequisites and quota](#2-prerequisites-and-quota) | 4 |
+| [3\. Horizon Edge deployment (Azure)](#3-horizon-edge-deployment-azure) | 5 |
+| [4\. Network, DNS, firewall and VPN](#4-network-dns-firewall-and-vpn) | 10 |
+| [5\. Identity and access](#5-identity-and-access) | 13 |
+| [6\. Images: Marketplace and existing image](#6-images-marketplace-and-existing-image) | 14 |
+| [7\. Pools and pool groups](#7-pools-and-pool-groups) | 18 |
+| [8\. Single sign-on with the Horizon Cloud CA](#8-single-sign-on-with-the-horizon-cloud-ca) | 20 |
+| [9\. Client access and testing](#9-client-access-and-testing) | 22 |
+| [10\. Troubleshooting reference](#10-troubleshooting-reference) | 23 |
+| [11\. Lessons learned](#11-lessons-learned) | 25 |
 
 # 1. Overview and architecture
 
@@ -678,6 +670,33 @@ Test steps (general, run after the Edge, the pool and SSO are configured):
 7\. Log off and confirm that a floating desktop is replaced as expected (7.1).
 
 8\. If a step fails, collect the logs as described in chapter 10.
+
+# Day 2 operations
+
+This chapter covers the tasks that keep the environment running after go-live: certificate maintenance, image updates and rollback, and session monitoring.
+
+## Certificate maintenance
+
+- The Horizon Edge Gateway is **cloud-managed**. Horizon Cloud keeps its internal services up to date. The Edge appliance operating system and the underlying Kubernetes platform are the parts you maintain. Omnissa states that running an Edge Gateway older than one year carries a security risk, so plan an update window at least once a year.
+- The **Gateway VMs** section shows the certificate type and the certificate status. A valid certificate shows Valid with its expiry date and time.
+- The Gateway certificate is issued by the **enterprise CA**. Your organization must track its expiry in its own monitoring and PKI process, so renewal does not depend on the console alone.
+- To renew, set Certificate type to PEM and select **Browse** to upload the renewed certificate. Use the same certificate requirements as section 3.4, including a Subject Alternative Name (SAN) that matches the UAG FQDN.
+- Horizon Cloud CA: the root certificate is valid for five years (section 8.1). Omnissa required Horizon Agents 24.4.0 or later for its 2025 root CA update, so check the agent versions before any CA change.
+- Manual Enterprise App registration: the client secret has an expiry date set at creation. Record the date and renew the secret before it expires.
+
+## Image updates and rollback
+
+- Publish an update as a new image version (Clone an Image Version, then publish). Then move the **marker** to the new version. Pools that follow the marker refresh automatically.
+- Marketplace images: the publish process installs the latest Horizon Agent. Custom images: the minimum Horizon Agent version is 24.4.
+- Full-clone pools provision only new machines from the updated image. Existing machines need to be rebuilt.
+- Dedicated pools rebuild only unassigned VMs. Assigned VMs receive the new image after they are unassigned.
+- Rollback: move the marker back to the previously approved image version. Keep the previous version published until the new version is validated on a test pool.
+
+## Session and VM monitoring
+
+- Activate **Agent Data Monitoring** on the Horizon VMs. Session and VM metrics then appear in **Omnissa Intelligence**, in the Monitoring dashboard under Virtual Apps & Desktops. No manual setup is required. This requires a Horizon Universal subscription with the Experience Management for Horizon add-on.
+- In the Horizon Universal Console, open Capacity, then Horizon Edges, to review infrastructure monitoring for Edge and UAG clusters and appliances, including usage and health.
+- Review session experience data for a test pool in Intelligence. Confirm which latency fields are available in your environment before you include them in operational checks.
 
 # 10. Troubleshooting reference
 
